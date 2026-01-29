@@ -1,0 +1,28 @@
+@model IEnumerable<PAPP_T3.Models.Encomenda>
+@{
+    ViewData["Title"] = "Minhas Encomendas";
+}
+<h1>Minhas Encomendas</h1>
+<table class="table">
+<thead><tr><th>Carro</th><th>CreatedAt</th><th>Estado</th><th></th></tr></thead>
+<tbody>
+@foreach(var e in Model){
+    <tr>
+        <td>@(e.Carro?.Titulo ?? ("Carro #"+e.CarroId))</td>
+        <td>@e.CreatedAt.ToLocalTime()</td>
+        <td>@e.Estado</td>
+        <td>
+            <form method="post" asp-action="SetPagamento">
+                <input type="hidden" name="id" value="@e.Id" />
+                <select name="estado" class="form-select form-select-sm">
+                    <option value="Pendente" selected> Pendente</option>
+                    <option value="Pago">Pago</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+                <button class="btn btn-sm btn-primary mt-1">Atualizar</button>
+            </form>
+        </td>
+    </tr>
+}
+</tbody>
+</table>

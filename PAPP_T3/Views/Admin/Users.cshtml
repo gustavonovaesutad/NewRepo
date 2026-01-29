@@ -1,0 +1,27 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    ViewData["Title"] = "Utilizadores";
+}
+<h1>Utilizadores</h1>
+<table class="table">
+<thead><tr><th>Email</th><th></th></tr></thead>
+<tbody>
+@foreach(var u in Model){
+    <tr>
+        <td>@u.Email</td>
+        <td>
+            <a asp-action="EditUser" asp-route-id="@u.Id">Editar</a> |
+            <form method="post" asp-action="BlockUser" style="display:inline">
+                <input type="hidden" name="id" value="@u.Id" />
+                <input type="text" name="reason" placeholder="Motivo" />
+                <button class="btn btn-sm btn-danger">Bloquear</button>
+            </form>
+            <form method="post" asp-action="UnblockUser" style="display:inline">
+                <input type="hidden" name="id" value="@u.Id" />
+                <button class="btn btn-sm btn-success">Desbloquear</button>
+            </form>
+        </td>
+    </tr>
+}
+</tbody>
+</table>

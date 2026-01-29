@@ -1,0 +1,24 @@
+@model IEnumerable<PAPP_T3.Models.Reserva>
+@{
+    ViewData["Title"] = "Minhas Reservas";
+}
+<h1>Minhas Reservas</h1>
+<table class="table">
+<thead><tr><th>Carro</th><th>ReservedAt</th><th>ExpiresAt</th><th>Cancelled</th><th></th></tr></thead>
+<tbody>
+@foreach(var r in Model){
+    <tr>
+        <td>@(r.Carro?.Titulo ?? ("Carro #"+r.CarroId))</td>
+        <td>@r.ReservedAt.ToLocalTime()</td>
+        <td>@r.ExpiresAt.ToLocalTime()</td>
+        <td>@r.Cancelled</td>
+        <td>
+            <form method="post" asp-action="CancelarReserva">
+                <input type="hidden" name="id" value="@r.Id" />
+                <button class="btn btn-sm btn-danger">Cancelar</button>
+            </form>
+        </td>
+    </tr>
+}
+</tbody>
+</table>

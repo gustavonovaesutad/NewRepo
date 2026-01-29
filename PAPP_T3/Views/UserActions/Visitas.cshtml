@@ -1,0 +1,17 @@
+@model IEnumerable<PAPP_T3.Models.Visita>
+@{
+    ViewData["Title"] = "Minhas Visitas";
+}
+<h1>Minhas Visitas</h1>
+<table class="table">
+<thead><tr><th>Carro</th><th>ScheduledAt</th><th>Notes</th></tr></thead>
+<tbody>
+@foreach(var v in Model){
+    <tr>
+        <td>@(v.Carro?.Titulo ?? ("Carro #"+v.CarroId))</td>
+        <td>@v.ScheduledAt.ToLocalTime()</td>
+        <td>@v.Notes</td>
+    </tr>
+}
+</tbody>
+</table>

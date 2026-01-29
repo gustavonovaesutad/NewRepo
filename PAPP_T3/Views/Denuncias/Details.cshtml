@@ -1,0 +1,62 @@
+﻿@model PAPP_T3.Models.Denuncia
+@{
+    ViewData["Title"] = "Detalhes da Denúncia";
+}
+
+<h1>Gerir Denúncia #@Model.Id</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-light"><strong>Dados da Denúncia</strong></div>
+            <div class="card-body">
+                <p><strong>De:</strong> @Model.Reporter?.UserName</p>
+                <p>
+                    <strong>Contra:</strong>
+                    @(Model.CarroId != null ? "Anúncio de Carro" : "Utilizador")
+                    (@(Model.TargetUser?.UserName ?? "ID: " + Model.CarroId))
+                </p>
+                <p><strong>Data:</strong> @Model.CreatedAt</p>
+                <hr />
+                <h5>@Model.Title</h5>
+                <p class="bg-light p-2 border">@Model.Description</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white"><strong>Ações Administrativas</strong></div>
+            <div class="card-body">
+                <form asp-action="UpdateStatus">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label>Alterar Estado:</label>
+                        <select name="newStatus" class="form-select" asp-for="Status">
+                            <option value="Open">Aberta</option>
+                            <option value="InAnalysis">Em Análise</option>
+                            <option value="Closed">Encerrada</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Resultado (Se encerrar):</label>
+                        <select name="outcome" class="form-select" asp-for="Outcome">
+                            <option value="Pending">Pendente</option>
+                            <option value="Valid">Procedente (Denúncia aceite)</option>
+                            <option value="Invalid">Não Procedente (Falso alarme)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Notas do Administrador:</label>
+                        <textarea name="adminNotes" class="form-control" rows="3">@Model.AdminNotes</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Atualizar Denúncia</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

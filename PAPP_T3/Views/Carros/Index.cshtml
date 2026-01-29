@@ -1,0 +1,155 @@
+﻿@model IEnumerable<PAPP_T3.Models.Carro>
+
+@{
+    ViewData["Title"] = "Index";
+    var q = ViewContext.HttpContext.Request.Query;
+    var qMarca = q["marcaId"].ToString();
+    var ord = q["ordenar"].ToString();
+}
+
+<h1>Lista de Carros</h1>
+
+<div class="mb-3">
+    <form method="get" class="row g-2">
+        <div class="col-auto">
+            <select name="marcaId" class="form-select">
+                <option value="">-- Marca --</option>
+                @if (ViewBag.Marcas is Microsoft.AspNetCore.Mvc.Rendering.SelectList sl)
+                {
+                    foreach (var item in sl)
+                    {
+                        if (item.Value == qMarca)
+                        {
+                            <option value="@item.Value" selected>@item.Text</option>
+                        }
+                        else
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <input name="modelo" value="@(q["modelo"].ToString())" class="form-control" placeholder="Modelo" />
+        </div>
+        <div class="col-auto">
+            <input name="categoria" value="@(q["categoria"].ToString())" class="form-control" placeholder="Categoria" />
+        </div>
+        <div class="col-auto">
+            <input name="anoMin" value="@(q["anoMin"].ToString())" class="form-control" placeholder="Ano min" />
+        </div>
+        <div class="col-auto">
+            <input name="anoMax" value="@(q["anoMax"].ToString())" class="form-control" placeholder="Ano max" />
+        </div>
+        <div class="col-auto">
+            <input name="precoMin" value="@(q["precoMin"].ToString())" class="form-control" placeholder="Preço min" />
+        </div>
+        <div class="col-auto">
+            <input name="precoMax" value="@(q["precoMax"].ToString())" class="form-control" placeholder="Preço max" />
+        </div>
+        <div class="col-auto">
+            <input name="kmMax" value="@(q["kmMax"].ToString())" class="form-control" placeholder="Km max" />
+        </div>
+        <div class="col-auto">
+            <input name="combustivel" value="@(q["combustivel"].ToString())" class="form-control" placeholder="Combustível" />
+        </div>
+        <div class="col-auto">
+            <input name="caixa" value="@(q["caixa"].ToString())" class="form-control" placeholder="Caixa" />
+        </div>
+        <div class="col-auto">
+            <input name="localizacao" value="@(q["localizacao"].ToString())" class="form-control" placeholder="Localização" />
+        </div>
+        <div class="col-auto">
+            <select name="ordenar" class="form-select">
+                <option value="">Ordenar</option>
+                @if (ord == "recentes") { <option value="recentes" selected>Mais recentes</option> } else { <option value="recentes">Mais recentes</option> }
+                @if (ord == "preco_asc") { <option value="preco_asc" selected>Preço ↑</option> } else { <option value="preco_asc">Preço ↑</option> }
+                @if (ord == "preco_desc") { <option value="preco_desc" selected>Preço ↓</option> } else { <option value="preco_desc">Preço ↓</option> }
+                @if (ord == "km_asc") { <option value="km_asc" selected>Quilometragem ↑</option> } else { <option value="km_asc">Quilometragem ↑</option> }
+                @if (ord == "km_desc") { <option value="km_desc" selected>Quilometragem ↓</option> } else { <option value="km_desc">Quilometragem ↓</option> }
+            </select>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary">Filtrar</button>
+            <a href="@Url.Action("Index")" class="btn btn-link">Limpar</a>
+        </div>
+    </form>
+</div>
+
+@if (User?.Identity?.IsAuthenticated == true)
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Inserir Carro</a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Imagem</th>
+            <th>Título</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Categoria</th>
+            <th>Ano</th>
+            <th>Preço</th>
+            <th>Quilómetros</th>
+            <th>Combustível</th>
+            <th>Caixa</th>
+            <th>Localização</th>
+            <th>Descrição</th>
+            <th>Dono</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @{ var firstImage = string.IsNullOrWhiteSpace(item.Galeria) ? null : item.Galeria.Split(',')[0].Trim(); }
+                @if (!string.IsNullOrWhiteSpace(firstImage))
+                {
+                    <img src="@firstImage" alt="thumb" style="max-width:120px;max-height:80px;" />
+                }
+                else
+                {
+                    <span>--</span>
+                }
+            </td>
+            <td>@item.Titulo</td>
+            <td>@item.Marca?.Name</td>
+            <td>@item.Modelo</td>
+            <td>@item.Categoria</td>
+            <td>@item.Ano</td>
+            <td>@String.Format("{0:C}", item.Preco)</td>
+            <td>@item.Kilometros</td>
+            <td>@item.Combustivel</td>
+            <td>@item.Caixa</td>
+            <td>@item.Localizacao</td>
+            <td>@(item.Descricao?.Length > 100 ? item.Descricao.Substring(0,100) + "..." : item.Descricao)</td>
+            <td>@(!string.IsNullOrWhiteSpace(item.Dono) ? item.Dono : "---")</td>
+            <td>
+                @if (User?.Identity?.IsAuthenticated == true)
+                {
+                    if (string.IsNullOrWhiteSpace(item.Dono))
+                    {
+                        <a asp-controller="Carros" asp-action="Comprar" asp-route-id="@item.Id" class="btn btn-success btn-sm">Comprar</a>
+                    }
+                    else if (item.Dono == User.Identity.Name)
+                    {
+                        <a asp-controller="Carros" asp-action="Vender" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Vender</a>
+                    }
+                }
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Denuncias" asp-action="Create" asp-route-carroId="@item.Id" class="btn btn-outline-danger mt-3">
+                            ⚠️ Denunciar Anúncio
+                        </a>
+                    }
+            </td>
+
+        </tr>
+}
+    </tbody>
+</table>

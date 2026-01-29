@@ -1,0 +1,27 @@
+﻿@model PAPP_T3.Models.Denuncia
+@{
+    ViewData["Title"] = "Nova Denúncia";
+}
+
+<h2>Fazer uma Denúncia</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <input type="hidden" asp-for="CarroId" value="@ViewBag.CarroId" />
+            <input type="hidden" asp-for="TargetUserId" value="@ViewBag.TargetUserId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label">Motivo (Título)</label>
+                <input asp-for="Title" class="form-control" placeholder="Ex: Anúncio falso, Preço errado..." required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label">Descrição Detalhada</label>
+                <textarea asp-for="Description" class="form-control" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-danger">Submeter Denúncia</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+@model IEnumerable<PAPP_T3.Models.SellerRequest>
+@{
+    ViewData["Title"] = "Pedidos de Vendedor";
+}
+<h1>Pedidos de Vendedor</h1>
+<table class="table">
+<thead><tr><th>UserId</th><th>Tipo</th><th>NIF</th><th>RequestedAt</th><th></th></tr></thead>
+<tbody>
+@foreach(var r in Model){
+    <tr>
+        <td>@r.UserId</td>
+        <td>@r.TipoVendedor</td>
+        <td>@r.NIF</td>
+        <td>@r.RequestedAt.ToLocalTime()</td>
+        <td>
+            <form method="post" asp-action="ApproveSellerRequest"><input type="hidden" name="id" value="@r.Id" /><button class="btn btn-sm btn-success">Aprovar</button></form>
+        </td>
+    </tr>
+}
+</tbody>
+</table>

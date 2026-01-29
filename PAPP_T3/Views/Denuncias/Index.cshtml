@@ -1,0 +1,66 @@
+﻿@model IEnumerable<PAPP_T3.Models.Denuncia>
+@{
+    ViewData["Title"] = "Gestão de Denúncias";
+}
+
+<h1>Gestão de Denúncias</h1>
+
+<div class="mb-3">
+    <a asp-action="Index" asp-route-filterStatus="Open" class="btn btn-outline-danger">Abertas</a>
+    <a asp-action="Index" asp-route-filterStatus="InAnalysis" class="btn btn-outline-warning">Em Análise</a>
+    <a asp-action="Index" asp-route-filterStatus="Closed" class="btn btn-outline-secondary">Encerradas</a>
+    <a asp-action="Index" class="btn btn-outline-primary">Todas</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Motivo</th>
+            <th>Denunciante</th>
+            <th>Alvo</th>
+            <th>Estado</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CreatedAt.ToShortDateString()</td>
+                <td>@item.Title</td>
+                <td>@item.Reporter?.UserName</td>
+                <td>
+                    @if (item.CarroId != null)
+                    {
+                        <span>Carro #@item.CarroId</span>
+                    }
+                    else
+                    {
+
+                        <span>User: @item.TargetUser?.UserName</span>
+                    }
+                </td>
+                <td>
+                    @if (item.Status == PAPP_T3.Models.ReportStatus.Open)
+                    {
+                        <span class="badge bg-danger">Aberta</span>
+                    }
+                    else if (item.Status == PAPP_T3.Models.ReportStatus.InAnalysis)
+                    {
+
+                        <span class="badge bg-warning text-dark">Em Análise</span>
+                    }
+                    else
+                    {
+
+                        <span class="badge bg-success">Fechada</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Gerir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

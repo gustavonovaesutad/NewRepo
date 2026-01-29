@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Estatísticas";
+}
+<h1>Estatísticas</h1>
+<ul>
+    <li>Total utilizadores: @ViewBag.TotalUsers</li>
+    <li>Compradores: @ViewBag.Buyers</li>
+    <li>Vendedores: @ViewBag.Sellers</li>
+    <li>Anúncios ativos: @ViewBag.ActiveAds</li>
+    <li>Vendas (pagos): @ViewBag.Sales</li>
+</ul>
+<h3>Top Marcas</h3>
+<table class="table"><thead><tr><th>MarcaId</th><th>Count</th></tr></thead><tbody>
+@foreach(var m in (IEnumerable<dynamic>)ViewBag.TopMarcas){
+    <tr><td>@m.MarcaId</td><td>@m.Count</td></tr>
+}
+</tbody></table>

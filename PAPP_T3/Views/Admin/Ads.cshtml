@@ -1,0 +1,21 @@
+@model IEnumerable<PAPP_T3.Models.Carro>
+@{
+    ViewData["Title"] = "Gerir Anúncios";
+}
+<h1>Gerir Anúncios</h1>
+<table class="table">
+<thead><tr><th>Título</th><th>Marca</th><th>Estado</th><th></th></tr></thead>
+<tbody>
+@foreach(var c in Model){
+    <tr>
+        <td>@c.Titulo</td>
+        <td>@c.Marca?.Name</td>
+        <td>@c.Estado</td>
+        <td>
+            <form method="post" asp-action="PauseAd" style="display:inline"><input type="hidden" name="id" value="@c.Id" /><button class="btn btn-sm btn-warning">Pausar</button></form>
+            <form method="post" asp-action="RemoveAd" style="display:inline"><input type="hidden" name="id" value="@c.Id" /><button class="btn btn-sm btn-danger">Remover</button></form>
+        </td>
+    </tr>
+}
+</tbody>
+</table>
